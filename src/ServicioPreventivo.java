@@ -6,13 +6,13 @@ public class ServicioPreventivo extends ServicioBase {
     public ServicioPreventivo(String codigo, String descripcion, double tarifaBase, double recargoInsumos) {
         super(codigo, descripcion, tarifaBase);
         // TODO 1 (Issue #1): Validar que recargoInsumos sea >= 0 y asignarlo a this.recargoInsumos.
-        this.recargoInsumos = 0.0;
+        this.recargoInsumos = recargoInsumos >= 0 ? recargoInsumos : 0.0;
     }
 
     @Override
     public double calcularCosto() {
         // TODO 1 (Issue #1): Retornar la suma de tarifaBase + recargoInsumos.
-        return 0.0;
+       return tarifaBase + recargoInsumos;
     }
 
     @Override
